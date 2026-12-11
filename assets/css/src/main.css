@@ -14,8 +14,8 @@
 .svc{position:relative;overflow:hidden}
 .svc,.sector{transition:transform .2s,box-shadow .2s}
 .svc:hover{transform:translate(-3px,-3px);box-shadow:7px 7px 0 var(--i)}
-.svc__art{background:var(--k);border-bottom:var(--l)}
-.svc__art img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.svc__art{background:#F6EDE2;border-bottom:var(--l)}
+.svc__art img{width:100%;aspect-ratio:4/3;object-fit:contain}
 .svc__body{display:grid;align-content:start;gap:.55rem;padding:1.35rem 1.5rem 1.6rem}
 .svc__num{color:var(--p);font:700 .9rem var(--fh)}
 .svc h3{font-size:clamp(1.35rem,1.1rem + .8vw,1.65rem)}

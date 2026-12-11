@@ -10,7 +10,7 @@
 
 echo cmj_b_open( 'section', 'band band--urgent', 'urgencias' );
 echo cmj_b_open( 'div', 'wrap band__grid' );
-echo cmj_b_html( '<figure class="band__art">' . cmj_img( 'urgencia-cordero-puerta', 'El cordero cerrajero junto a una puerta de madera entreabierta mostrando un juego de ganzúas', array( 'preset' => 'half' ) ) . '</figure>' );
+echo cmj_b_html( '<figure class="band__art">' . cmj_img( 'urgencia-cordero-puerta', 'El cordero cerrajero junto a una puerta de madera ya abierta, con un llavero en la mano', array( 'preset' => 'half' ) ) . '</figure>' );
 echo cmj_b_open( 'div', 'band__copy' );
 echo cmj_b_p( 'Urgencias 24 horas', 'eyebrow' );
 echo cmj_b_h( 'Cerrajero urgente en Majadahonda: de día, de noche y en festivos' );

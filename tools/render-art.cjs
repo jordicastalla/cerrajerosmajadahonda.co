@@ -1,7 +1,7 @@
 /**
  * Renderiza tools/art/svg/*.svg a PNG (tools/art/png/) con Chromium (Playwright),
  * con las fuentes del tema cargadas para los textos de la imagen OG.
- * Uso: python3 tools/art/generate.py && node tools/render-art.cjs && python3 tools/optimize-images.py --all
+ * Uso: python3 tools/art/generate.py && node tools/render-art.cjs && python3 tools/optimize-images.py --brand
  */
 const { chromium } = require( 'playwright' );
 const fs = require( 'fs' );

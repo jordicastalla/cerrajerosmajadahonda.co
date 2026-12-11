@@ -1,8 +1,11 @@
 """
 Optimiza ilustraciones para el tema.
 
-  python3 tools/optimize-images.py --all
-      Convierte tools/art/png/*.png (placeholders generados) a assets/img/.
+  python3 tools/optimize-images.py --brand
+      Logo del Schema (512 px) y apple-touch-icon desde tools/art/png/ (tras generate.py + render-art.cjs).
+
+  python3 tools/optimize-images.py --placeholders
+      Vuelve a poner las ilustraciones PROVISIONALES generadas (¡sobrescribe las definitivas!).
 
   python3 tools/optimize-images.py RUTA/imagen.(png|jpg|webp) nombre-exacto
       Para las ilustraciones DEFINITIVAS: p. ej.
@@ -30,6 +33,8 @@ def webp_set(src: Path, name: str):
     if im.width > 1200:
         im = im.resize((1200, round(im.height * 1200 / im.width)), Image.LANCZOS)
     out = []
+    for stale in ("-800", "-640", "-480"):  # variantes de una versión anterior más ancha
+        (IMG / f"{name}{stale}.webp").unlink(missing_ok=True)
     for w, suffix in ((im.width, ""), (800, "-800"), (640, "-640"), (480, "-480")):
         if suffix and w >= im.width:
             continue
@@ -48,15 +53,18 @@ def main():
             sys.exit(f"Nombre no válido. Usa uno de: {', '.join(sorted(NAMES))}")
         webp_set(Path(sys.argv[1]), name)
         return
-    if sys.argv[1:] != ["--all"]:
+    if sys.argv[1:] == ["--placeholders"]:
+        for name in sorted(NAMES):
+            webp_set(PNG / f"{name}.png", name)
+        og = Image.open(PNG / "og-cerrajeros-majadahonda.png").convert("RGB")
+        og.save(IMG / "og-cerrajeros-majadahonda.jpg", "JPEG", quality=84, optimize=True, progressive=True)
+        print("og-cerrajeros-majadahonda.jpg (provisional)")
+    elif sys.argv[1:] == ["--brand"]:
+        Image.open(PNG / "logo-cerrajeros-majadahonda.png").save(IMG / "logo-cerrajeros-majadahonda.png", optimize=True)
+        Image.open(PNG / "apple-touch-icon.png").convert("RGB").save(IMG / "apple-touch-icon.png", optimize=True)
+        print("logo-cerrajeros-majadahonda.png · apple-touch-icon.png")
+    else:
         sys.exit(__doc__)
-    for name in sorted(NAMES):
-        webp_set(PNG / f"{name}.png", name)
-    og = Image.open(PNG / "og-cerrajeros-majadahonda.png").convert("RGB")
-    og.save(IMG / "og-cerrajeros-majadahonda.jpg", "JPEG", quality=84, optimize=True, progressive=True)
-    Image.open(PNG / "logo-cerrajeros-majadahonda.png").save(IMG / "logo-cerrajeros-majadahonda.png", optimize=True)
-    Image.open(PNG / "apple-touch-icon.png").convert("RGB").save(IMG / "apple-touch-icon.png", optimize=True)
-    print("og-cerrajeros-majadahonda.jpg · logo-cerrajeros-majadahonda.png · apple-touch-icon.png")
 
 
 if __name__ == "__main__":

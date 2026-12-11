@@ -24,6 +24,6 @@ echo cmj_b_p( 'Esta página no existe, pero tu puerta sí tiene solución.', 'le
 echo cmj_b_p( 'Si estás fuera de casa o tu cerradura no funciona, llámanos: atendemos urgencias en todo Majadahonda las 24 horas.' );
 echo cmj_b_html( '<div class="hero__cta">' . cmj_call_button() . '</div><ul class="links404">' . $cmj_links . '</ul>' );
 echo cmj_b_close( 'div' );
-echo cmj_b_html( '<figure class="hero__art">' . cmj_img( 'urgencia-cordero-puerta', 'El cordero cerrajero junto a una puerta entreabierta con un juego de ganzúas', array( 'eager' => true, 'preset' => 'hero' ) ) . '</figure>' );
+echo cmj_b_html( '<figure class="hero__art">' . cmj_img( 'urgencia-cordero-puerta', 'El cordero cerrajero junto a una puerta de madera ya abierta, con un llavero en la mano', array( 'eager' => true, 'preset' => 'hero' ) ) . '</figure>' );
 echo cmj_b_close( 'div' );
 echo cmj_b_close( 'section' );

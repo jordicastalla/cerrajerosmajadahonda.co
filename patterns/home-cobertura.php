@@ -80,7 +80,7 @@ $cmj_table = '<div class="table-wrap box"><table class="diag"><caption class="sr
 echo cmj_section(
 	'Cerrajeros en todos los barrios y urbanizaciones de Majadahonda',
 	cmj_b_p( 'Majadahonda suma ' . esc_html( $cmj_b['population'] ) . ' habitantes (' . esc_html( $cmj_b['population_y'] ) . ') repartidos entre un casco histórico de calles peatonales, ejes comerciales como la Gran Vía o El Carralero y urbanizaciones de chalés junto al Monte del Pilar. Cada zona tiene sus puertas y sus averías típicas, por eso organizamos el servicio en <strong>4 sectores y 15 zonas</strong> que cubren los códigos postales 28220, 28221 y 28222.', 'sec__intro' )
-	. cmj_b_html( '<figure class="cov__vignette box">' . cmj_img( 'mapa-zonas-majadahonda', 'Viñeta ilustrada de Majadahonda: soportales de la Plaza Mayor, pinos del Monte del Pilar, chalés residenciales y comercios de Gran Vía', array( 'preset' => 'wide' ) ) . '</figure>' )
+	. cmj_b_html( '<figure class="cov__vignette box">' . cmj_img( 'mapa-zonas-majadahonda', 'Tres viñetas del cordero cerrajero: en una plaza con soportales y fuente, en el andén de una estación de tren entre pinos y chalés, y ante edificios comerciales y viviendas', array( 'preset' => 'wide' ) ) . '</figure>' )
 	. cmj_b_html( $cmj_ui )
 	. cmj_b_h( 'Averías habituales por tipo de puerta y zona de Majadahonda', 3 )
 	. cmj_b_p( 'Lo que más vemos en cada tipo de puerta del municipio y qué conviene revisar antes de que la avería vaya a más.', 'sec__intro' )

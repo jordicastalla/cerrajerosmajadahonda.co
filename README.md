@@ -39,13 +39,31 @@ La especificación completa del proyecto está en [`CLAUDE.md`](CLAUDE.md).
 
 ## Ilustraciones
 
-Las 9 ilustraciones de `assets/img/` son **provisionales** (generadas con `tools/art/generate.py`). Para poner las definitivas, con el nombre exacto de la guía de `CLAUDE.md` §6:
+Las ilustraciones de `assets/img/` son las **definitivas** del cliente: el cordero negro con gafas de sol, chaleco verde y botas rojas. Se prepararon con:
+
+```bash
+python3 tools/art/compose-final.py CARPETA_CON_LOS_PNG
+```
+
+El script reconoce cada PNG entregado por el identificador final de su nombre y lo asigna a su hueco del tema (la tabla está al principio del script). Después detecta la figura, recorta el aire sobrante y ajusta cada imagen a la proporción de su hueco: 1:1 en hero, Quiénes Somos y Contacto; 4:3 en las tarjetas de servicio; 6:5 en la franja de urgencia. Si falta ancho, prolonga el fondo crema con su misma textura. También compone la viñeta panorámica de la cobertura (tríptico plaza · estación · zona comercial) y la imagen social `og-cerrajeros-majadahonda.jpg`.
+
+Para sustituir una ilustración suelta, con el nombre exacto de la guía de `CLAUDE.md` §6:
 
 ```bash
 python3 tools/optimize-images.py ~/Descargas/IMG_0001.png hero-cordero-cerrajero
 ```
 
-Genera `nombre.webp` (≤ 1200 px, calidad 85) + variantes `-800`, `-640` y `-480`. El tema lee el ancho y alto reales del fichero, así que `width`/`height`, `srcset` y el preload del LCP se actualizan solos. Necesita Python 3 con Pillow (`pip install pillow`).
+Genera `nombre.webp` (≤ 1200 px, calidad 85) más las variantes `-800`, `-640` y `-480`, y borra las variantes antiguas de ese nombre. El tema lee el ancho y el alto reales del fichero, así que `width`/`height`, `srcset` y el preload del LCP se actualizan solos. Necesita Python 3 con Pillow (`pip install pillow`); `compose-final.py` necesita además NumPy y fontTools.
+
+El isotipo (cabeza del cordero con gafas) es un SVG dibujado a mano. Aparece en tres sitios:
+
+- *inline* en el menú y el pie, en `cmj_logo_svg()` de `inc/setup.php`;
+- en `assets/img/favicon.svg`;
+- en `tools/art/generate.py`, que produce el logo del Schema y el `apple-touch-icon`:
+
+```bash
+python3 tools/art/generate.py && node tools/render-art.cjs && python3 tools/optimize-images.py --brand
+```
 
 Otros recursos: `og-cerrajeros-majadahonda.jpg` (1200×630, imagen social por defecto si la página no tiene imagen destacada), `logo-cerrajeros-majadahonda.png` (Schema), `favicon.svg` y `apple-touch-icon.png` (se usan solo si no hay «Icono del sitio» en el Personalizador).
 
@@ -91,7 +109,7 @@ templates/  front-page · page-{servicio} · page · single · index · 404
 parts/      header · footer
 patterns/   secciones de la home, páginas, NAP sincronizado (nap-contacto), pie, 404
 assets/     css/ · js/editor.js · fonts/ (Fraunces + Atkinson Hyperlegible, OFL) · img/
-tools/      build de CSS, optimización de imágenes y generador de ilustraciones provisionales
+tools/      build de CSS, optimización de imágenes, composición de las ilustraciones finales e isotipo
 ```
 
 Tipografías: Fraunces (subconjunto latino, pesos 600–700) y Atkinson Hyperlegible (400 y 700), ambas con licencia SIL Open Font License (`assets/fonts/OFL-*.txt`).
