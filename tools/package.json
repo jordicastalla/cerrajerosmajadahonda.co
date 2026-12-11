@@ -1,0 +1,13 @@
+{
+  "name": "cerrajeros-majadahonda-tools",
+  "private": true,
+  "description": "Herramientas de build del tema (no se despliegan).",
+  "type": "module",
+  "scripts": {
+    "css": "node build-css.mjs",
+    "art": "node render-art.cjs"
+  },
+  "devDependencies": {
+    "lightningcss": "^1.30.0"
+  }
+}

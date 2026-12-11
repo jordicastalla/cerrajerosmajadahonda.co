@@ -1,0 +1,12 @@
+# Dependencias de las herramientas de build (se instalan con: cd tools && npm install)
+tools/node_modules/
+
+# PNG intermedios de las ilustraciones provisionales (se regeneran con tools/render-art.cjs)
+tools/art/png/
+
+# Sistema / editores
+.DS_Store
+Thumbs.db
+*.log
+.idea/
+.vscode/

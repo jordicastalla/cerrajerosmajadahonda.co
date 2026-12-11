@@ -1,0 +1,13 @@
+# Fuera del ZIP del tema (git archive)
+/tools export-ignore
+/CLAUDE.md export-ignore
+/README.md export-ignore
+/.gitignore export-ignore
+/.gitattributes export-ignore
+/assets/css/src export-ignore
+
+# Binarios
+*.woff2 binary
+*.webp binary
+*.jpg binary
+*.png binary
