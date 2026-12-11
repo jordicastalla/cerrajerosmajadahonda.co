@@ -22,10 +22,12 @@ from PIL import Image
 ROOT = Path(__file__).resolve().parent.parent
 IMG = ROOT / "assets" / "img"
 PNG = Path(__file__).resolve().parent / "art" / "png"
-NAMES = {
+SPEC_NAMES = {
     "hero-cordero-cerrajero", "urgencia-cordero-puerta", "quienes-somos-taller", "contacto-cordero-maletin",
     "servicio-apertura", "servicio-cambio", "servicio-cerrojo", "servicio-cierres", "mapa-zonas-majadahonda",
 }
+# Escenas al teléfono añadidas después (Quiénes Somos, Contacto y 404); no tienen versión provisional.
+NAMES = SPEC_NAMES | {"quienes-somos-telefono", "contacto-cordero-telefono", "error-404-cordero-movil"}
 
 
 def webp_set(src: Path, name: str):
@@ -54,7 +56,7 @@ def main():
         webp_set(Path(sys.argv[1]), name)
         return
     if sys.argv[1:] == ["--placeholders"]:
-        for name in sorted(NAMES):
+        for name in sorted(SPEC_NAMES):
             webp_set(PNG / f"{name}.png", name)
         og = Image.open(PNG / "og-cerrajeros-majadahonda.png").convert("RGB")
         og.save(IMG / "og-cerrajeros-majadahonda.jpg", "JPEG", quality=84, optimize=True, progressive=True)

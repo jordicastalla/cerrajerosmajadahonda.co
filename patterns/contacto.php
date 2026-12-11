@@ -33,6 +33,7 @@ echo cmj_b_p( 'Datos de contacto', 'eyebrow' );
 echo cmj_b_h( 'Teléfono y horario de Cerrajeros Majadahonda' );
 echo '<!-- wp:pattern {"slug":"cmj/nap-contacto"} /-->' . "\n";
 echo cmj_b_close( 'div' );
+echo cmj_b_html( '<figure class="band__art">' . cmj_img( 'contacto-cordero-telefono', 'El cordero cerrajero hablando por un teléfono rojo mientras muestra un bombín de latón', array( 'preset' => 'half' ) ) . '</figure>' );
 echo cmj_b_open( 'div', 'split__b' );
 echo cmj_b_p( 'Para ir más rápido', 'eyebrow' );
 echo cmj_b_h( 'Qué decirnos cuando llames' );

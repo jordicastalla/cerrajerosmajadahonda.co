@@ -40,6 +40,10 @@ SLOTS = {
     "quienes-somos-taller": ("JNbsVh0Oq4", 1 / 1),       # banco de trabajo con bombín y llaves
     "contacto-cordero-maletin": ("s7CKnutl8e", 1 / 1),   # caminando con caja de herramientas
     "urgencia-cordero-puerta": ("lJEk2ipgv9", 6 / 5),    # puerta abierta, llavero en mano
+    # Ilustraciones extra (fuera de las 9 de la guía): las escenas al teléfono.
+    "quienes-somos-telefono": ("eIR0qV7dqL", 1 / 1),     # en su mesa con el teléfono rojo de disco
+    "contacto-cordero-telefono": ("8azpgEdIrU", 1 / 1),  # primer plano al teléfono con un bombín
+    "error-404-cordero-movil": ("mEWdm6MhJQ", 1 / 1),    # móvil a la oreja y llave dorada
 }
 TRIPTYCH = ("3zsyx3rREY", "3zsyOzbREY", "KLIuFNckqp")  # plaza con soportales · estación y pinos · zona comercial
 OG_MASCOT = "Xm2VokEBfo"                                 # al teléfono con la llave

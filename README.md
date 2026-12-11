@@ -45,9 +45,17 @@ Las ilustraciones de `assets/img/` son las **definitivas** del cliente: el corde
 python3 tools/art/compose-final.py CARPETA_CON_LOS_PNG
 ```
 
-El script reconoce cada PNG entregado por el identificador final de su nombre y lo asigna a su hueco del tema (la tabla está al principio del script). Después detecta la figura, recorta el aire sobrante y ajusta cada imagen a la proporción de su hueco: 1:1 en hero, Quiénes Somos y Contacto; 4:3 en las tarjetas de servicio; 6:5 en la franja de urgencia. Si falta ancho, prolonga el fondo crema con su misma textura. También compone la viñeta panorámica de la cobertura (tríptico plaza · estación · zona comercial) y la imagen social `og-cerrajeros-majadahonda.jpg`.
+El script reconoce cada PNG entregado por el identificador final de su nombre y lo asigna a su hueco del tema (la tabla está al principio del script). Después detecta la figura, recorta el aire sobrante y ajusta cada imagen a la proporción de su hueco: 1:1 en hero, Quiénes Somos, Contacto y 404; 4:3 en las tarjetas de servicio; 6:5 en la franja de urgencia. Si falta ancho, prolonga el fondo crema con su misma textura. También compone la viñeta panorámica de la cobertura (tríptico plaza · estación · zona comercial) y la imagen social `og-cerrajeros-majadahonda.jpg`.
 
-Para sustituir una ilustración suelta, con el nombre exacto de la guía de `CLAUDE.md` §6:
+Además de las 9 ilustraciones de la guía de `CLAUDE.md` §6 hay tres escenas del cordero al teléfono:
+
+| Archivo | Dónde sale |
+| --- | --- |
+| `quienes-somos-telefono.webp` | Quiénes Somos, sección «Atención directa, sin intermediarios» |
+| `contacto-cordero-telefono.webp` | Contacto, junto al teléfono y el horario |
+| `error-404-cordero-movil.webp` | Página 404 (es su imagen de cabecera y la que se precarga) |
+
+Para sustituir una ilustración suelta, con el nombre exacto de la guía de `CLAUDE.md` §6 o de la tabla anterior:
 
 ```bash
 python3 tools/optimize-images.py ~/Descargas/IMG_0001.png hero-cordero-cerrajero

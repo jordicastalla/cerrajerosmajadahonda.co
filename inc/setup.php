@@ -148,7 +148,7 @@ add_action( 'wp_head', 'cmj_print_critical_css', 9 );
  */
 function cmj_current_hero() {
 	if ( is_404() ) {
-		return 'urgencia-cordero-puerta';
+		return 'error-404-cordero-movil';
 	}
 	$slug = cmj_current_slug();
 	if ( null !== $slug ) {
